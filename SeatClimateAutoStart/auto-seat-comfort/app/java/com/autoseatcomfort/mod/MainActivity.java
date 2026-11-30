@@ -75,7 +75,7 @@ public class MainActivity extends Activity {
  void draw(){
   root=layout(false);root.setPadding(dp(7),dp(5),dp(28),dp(5));root.setBackgroundColor(BASE);setContentView(root);
   LinearLayout left=layout(true);left.setPadding(dp(3),0,dp(6),0);root.addView(left,new LinearLayout.LayoutParams(0,-1,1.15f));
-  LinearLayout heading=layout(true);TextView kr=text("열선 통풍",20),en=smallLabel("Auto Start",14);fixed(heading,kr,29,0);fixed(heading,en,23,0);fixed(left,heading,56,2);
+  LinearLayout heading=layout(true);TextView kr=text("엉뜨통풍 자동시작",16),en=smallLabel("Seat Climate Auto Start",12);fixed(heading,kr,29,0);fixed(heading,en,23,0);fixed(left,heading,56,2);
   LinearLayout master=layout(true);master.setBackground(outlined(PANEL));master.setPadding(dp(3),dp(3),dp(3),dp(3));
   fixed(master,toggle("전체 "+(config.optBoolean("enabled",true)?"ON":"OFF"),config.optBoolean("enabled",true),BUTTON,null,()->settingNow("enabled",!config.optBoolean("enabled",true))),52,0);
   LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(-1,-2);mp.setMargins(dp(3),dp(6),dp(3),dp(10));left.addView(master,mp);

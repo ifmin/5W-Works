@@ -39,3 +39,11 @@ Installation downloads are pending. See [installation and updates](docs/install.
 5W Works uses ChatGPT and OpenAI Codex for development and documentation. This is a personal, noncommercial project with limited support. Replies, fixes and future updates depend on maintainer availability. Community contributions, forks and independent improvements are welcome. Vehicle and firmware compatibility depends on validation.
 
 Independently authored material with an explicit MIT-0 notice allows commercial use, modification, redistribution and forks. Third-party terms remain in effect. To the extent permitted by law, the project is provided as is, without warranties, and maintainers disclaim liability. [Licensing](LICENSE.md) · [Support](SUPPORT.md)
+
+<!-- seat-climate-auto-start-release -->
+## 엉뜨통풍 자동시작 | Seat Climate Auto Start
+
+- [v1.0.1 다운로드 / Download](https://github.com/ifmin/5W-Works/releases/tag/SeatClimateAutoStart-v1.0.1)
+- [소스 및 설치 안내 / Source and instructions](SeatClimateAutoStart/README.md)
+- [출처 및 이용 허락 / Attribution](SeatClimateAutoStart/ATTRIBUTION.md)
+<!-- /seat-climate-auto-start-release -->

@@ -1,4 +1,4 @@
-AutoSeatComfort 1.0.0 — normal ignition only (beta21 control and UI unchanged)
+엉뜨통풍 자동시작 / Seat Climate Auto Start 1.0.1 — normal ignition only
 Independent application. OccupantSignalProbe.java adapted from lemoyneiv/hmgapi-comfort v1.1.10 (AGPL-3.0); license included. https://github.com/lemoyneiv/hmgapi-comfort
 Build: bash build.sh (existing ~/VirtualEngine/sdk and keys/virtual-engine.key).
 Extract the generated outer -nemesis.zip to the USB root (or use the integrated USB installer). Disable other automatic seat climate mods first. Test parked.
@@ -19,3 +19,5 @@ Beta 21: single green outline joins the selected tab to the detail panel. NOW in
 1.0.0: versionName and MOD version 1.0.0, versionCode 10000, HMG-API final floor >=1.1.0 (rc.10 SDK permits same final floor). Existing keys, ID, settings, Java source and resources unchanged. License included in signed MOD. No new control logic.
 
 Attribution / permission: see ATTRIBUTION.md for the permission statement supplied by the project developer (2026-11-30). Existing AGPL-3.0 attribution and LICENSE are unchanged.
+
+1.0.1: display name and documentation updated; versionCode 10001. USB export prefix log_SeatClimateAutoStart_. Internal MOD/APK identity, service name, signing keys, settings keys/defaults, diagnostic files and vehicle logic unchanged.

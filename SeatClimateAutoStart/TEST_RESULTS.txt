@@ -1,0 +1,7 @@
+1.0.1 name-only update — local checks
+PASS 9 ProfileTime host checks
+PASS SDK 1.1.0-rc.10 check-points / check-scripts
+PASS bash syntax
+PASS unchanged control Java sources, settings keys/defaults, package/service identity and licenses
+PASS XML/JSON parsing and exact branding substitutions
+Not tested: Android APK compile/sign, car UI layout, vehicle operation. Build and compare signing identities locally before distribution.

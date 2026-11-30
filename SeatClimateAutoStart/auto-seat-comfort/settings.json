@@ -5,7 +5,7 @@
       "key": "enabled",
       "type": "toggle",
       "default": true,
-      "title": "자동엉따"
+      "title": "엉뜨통풍 자동시작"
     },
     {
       "key": "p0d",

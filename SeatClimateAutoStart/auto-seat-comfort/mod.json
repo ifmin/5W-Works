@@ -1,13 +1,13 @@
 {
   "id": "auto-seat-comfort",
-  "name": "자동엉따(통풍)",
-  "version": "1.0.0",
+  "name": "엉뜨통풍 자동시작",
+  "version": "1.0.1",
   "hmgapi": ">=1.1.0",
   "authors": [
     "Local build",
     "lemoyneiv (telemetry probe)"
   ],
-  "description": "Normal ignition seat heating, ventilation, steering wheel heat and passenger occupancy auto-off",
+  "description": "Seat Climate Auto Start — Normal ignition seat heating, ventilation, steering wheel heat and passenger occupancy auto-off",
   "live": true,
   "apps": [
     {
