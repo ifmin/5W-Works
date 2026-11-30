@@ -1,0 +1,11 @@
+Package ID: hmgapi.climate-widget-release
+Name: Climate Widget
+Package version: 1.0.0
+Descriptor version: 1.1
+Short description: Seat heating, ventilation and A/C map widget
+Long description: Map overlay: seat heating, ventilation, heated steering wheel, A/C, DRIVER ONLY and charge door. Korean UI. Early IONIQ 5 (KR, Gen5W) target. Requires HMG-API 1.1.0-rc.10 or later. Other vehicles untested.
+Compatible OS: NEEV.KOR.*.*
+Compatible cars: any (restricted by OS; other vehicles untested)
+Dependency: hmgapi@>=1.0.99.10
+Repository (enter in Store submission): https://github.com/ifmin/5W-Works
+File: ClimateWidget-v1.0.0-nemesis-package.zip

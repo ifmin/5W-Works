@@ -1,0 +1,1 @@
+package android.content; public class Intent {public static final String ACTION_BOOT_COMPLETED="android.intent.action.BOOT_COMPLETED",ACTION_MY_PACKAGE_REPLACED="android.intent.action.MY_PACKAGE_REPLACED";private String action;public Intent(Context c,Class<?> cls){}public Intent(String a){action=a;}public String getAction(){return action;}}

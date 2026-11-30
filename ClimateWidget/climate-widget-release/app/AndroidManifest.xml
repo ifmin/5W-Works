@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.climatewidget.release" android:versionCode="10000" android:versionName="1.0.0">
+ <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="19"/>
+ <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+ <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+ <uses-permission android:name="android.permission.GET_TASKS"/>
+ <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+ <application android:label="공조 위젯" android:icon="@drawable/ic_climate_mini" android:theme="@android:style/Theme.Holo.NoActionBar" android:allowBackup="false">
+ <uses-library android:name="automotive" android:required="false"/>
+ <activity android:name=".MainActivity" android:screenOrientation="landscape" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+ <service android:name=".OverlayService" android:exported="false" android:stopWithTask="false"/>
+ <receiver android:name=".BootReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter></receiver>
+ </application>
+</manifest>

@@ -23,6 +23,22 @@
 
 MIT-0이 표시된 자체 자료는 상업적 이용, 수정, 재배포 및 포크가 가능합니다. 제3자 조건은 계속 적용됩니다. 법률이 허용하는 범위에서 보증 없이 제공되며 운영자는 책임을 지지 않습니다. [라이선스](LICENSE.md) · [지원](SUPPORT.md)
 
+<!-- climate-widget-release -->
+## 공조 위젯 | Climate Widget
+
+국내 초기형 아이오닉 5용 순정 지도 공조 미니 위젯입니다. 열선·통풍, 핸들 열선, A/C, DRIVER ONLY 및 충전구 제어를 지원합니다.
+
+[![실차 구동 사진](ClimateWidget/docs/actual-vehicle.jpg)](ClimateWidget/README.md)
+
+*상단: 다크 모드 + 열선 / 하단: 라이트 모드 + 통풍.*
+
+- [v1.0.0 다운로드 / Download](https://github.com/ifmin/5W-Works/releases/tag/ClimateWidget-v1.0.0)
+- [기능 · 설치 · 사용 방법 / User guide](ClimateWidget/README.md)
+- [출처 및 이용 허락 / Attribution](ClimateWidget/ATTRIBUTION.md)
+
+Map climate overlay for early Korean IONIQ 5 (Korean UI). See the bilingual guide above.
+<!-- /climate-widget-release -->
+
 ## English
 
 Independent applications, utilities, and enhancements for 5W infotainment systems.

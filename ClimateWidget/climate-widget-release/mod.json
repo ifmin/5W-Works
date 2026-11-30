@@ -1,0 +1,47 @@
+{
+  "id": "climate-widget-release",
+  "name": "Climate Widget",
+  "version": "1.0.0",
+  "hmgapi": ">=1.1.0",
+  "authors": [
+    "ifmin",
+    "yong1045-code (Gen5W Climate Mini 0.9.10; permission obtained by user)"
+  ],
+  "description": "Map overlay for seat heating and ventilation, A/C, DRIVER ONLY, steering wheel heat and charge door control. Korean UI.",
+  "live": true,
+  "apps": [
+    {
+      "apk": "app/ClimateWidget.apk",
+      "package": "com.climatewidget.release"
+    }
+  ],
+  "vehicle": {
+    "read": [
+      "hv.ready",
+      "seat_heat.driver",
+      "seat_heat.passenger",
+      "seat_vent.driver",
+      "seat_vent.passenger",
+      "wheel_heat",
+      "gear.park",
+      "speed"
+    ],
+    "commands": [
+      "seat_heat",
+      "seat_vent",
+      "wheel_heat",
+      "charge_door"
+    ]
+  },
+  "provides": {
+    "launcher": [
+      {
+        "package": "com.climatewidget.release",
+        "class": ".MainActivity"
+      }
+    ]
+  },
+  "usb": [
+    "log"
+  ]
+}

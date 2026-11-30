@@ -1,0 +1,12 @@
+Host verification of final public release source:
+71 logic + 10 pending target + 6 charge display + 13 fake command + 10 startup + 22 diagnostic/file/USB + 8 A/C = 140 checks passed.
+Release identity, permissions, A/C layout and independent overlay source checks passed.
+SDK rc.10 check-points and check-scripts passed.
+Shell syntax and Python syntax passed.
+SDK NEMESIS packaging and descriptor patch passed on a signed HOST FIXTURE with a dummy APK. Signed payload bytes preserved, USB and Store packages identical, CRC and ZIP modes validated.
+Actual Android APK compile/signing and device/Store installation not performed here. Use existing local release keys with build-release.sh. No private keys or fixture APK included.
+
+Post-build update, 2026-11-30: maintainer reports actual vehicle use completed.
+Supplied real vehicle photo shows dark/heating and light/ventilation layouts.
+This does not document an independent test of every individual control or firmware.
+Original source archive and signed binaries remain unchanged.

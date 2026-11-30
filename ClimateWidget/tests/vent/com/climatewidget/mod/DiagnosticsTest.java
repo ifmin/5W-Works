@@ -1,0 +1,13 @@
+package com.climatewidget.release;
+import android.content.Context;import android.os.SystemClock;import com.hkmc.VehicleInfoManager;import java.io.*;import java.nio.file.*;import java.util.*;
+public class DiagnosticsTest {
+ static int n; static void ok(boolean b){if(!b)throw new AssertionError(n);n++;}
+ public static class Staged extends VehicleInfoManager.Supported { public int getAutoLevel(){return auto;} public int getFanLevel(){return fan;} public int getFanLevel(int ignored){throw new AssertionError("parameterized getter called");} }
+ static String read(File f)throws Exception{return new String(Files.readAllBytes(f.toPath()),"UTF-8");}
+ public static void main(String[] args)throws Exception{Context c=new Context();Staged m=new Staged();VehicleInfoManager.manager=m;VehicleState s=new VehicleState();s.ready=1;
+ c.getSharedPreferences("widget",0).edit().putString("diag_text","old general").commit();c.getSharedPreferences("widget_vent_capture",0).edit().putString("text","old vent").commit();
+ ok(!Diagnostics.running(c));Diagnostics.start(c);ok(Diagnostics.running(c));LogStore l=Diagnostics.logs(c);ok(l.files().length==2);String initial="";for(File f:l.files())initial+=read(f);ok(initial.contains("old general")&&initial.contains("old vent"));
+ SystemClock.now+=5000;Diagnostics.sample(c,s,"MAP=false");Diagnostics.record(c,"general event");
+ File session=null;for(File f:l.files())if(read(f).contains("unified read-only"))session=f;ok(session!=null);String log=read(session);ok(log.contains("DATC methods:")&&log.contains("setFanSpeed"));ok(log.contains("general event")&&log.contains("MAP=false"));ok(m.fanWrites==0&&m.acWrites==0&&m.autoWrites==0&&m.driver==1);
+ File root=Files.createTempDirectory("cwusb").resolve("log").toFile();ok(root.mkdir());try{Diagnostics.export(c,root);throw new AssertionError();}catch(IOException expected){n++;}Diagnostics.stop(c);ok(!Diagnostics.running(c));String stopped=read(session);Diagnostics.sample(c,s,"ignored");ok(stopped.equals(read(session)));ok(Diagnostics.export(c,root)==2);ok(Diagnostics.export(c,root)==0);for(File f:l.files())ok(LogStore.equal(f,new File(root,f.getName())));ok(Diagnostics.delete(c)==2);ok(l.files().length==0&&root.list().length==2);Diagnostics.start(c);ok(l.files().length==1);Diagnostics.stop(c);ok(UsbLogFolder.select(Arrays.asList("/storage/usb0/log")).getPath().equals("/storage/usb0/log"));try{UsbLogFolder.select(Arrays.asList("/storage/usb0/log","/storage/usb1/log"));throw new AssertionError();}catch(IOException expected){n++;}try{UsbLogFolder.select(Arrays.asList("/storage/usb0"));throw new AssertionError();}catch(IOException expected){n++;}System.out.println("PASS "+n+" unified capture/file/USB checks (fake DATC and local USB folder)");}
+}
