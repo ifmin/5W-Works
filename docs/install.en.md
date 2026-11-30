@@ -2,6 +2,8 @@
 
 # Installation and updates
 
+[한국어 설치 안내](install.ko.md)
+
 Both apps are under validation. Downloads will appear under their individual GitHub release tags after approval.
 
 Confirm the installed HMG-API version and Hooks on status in the HMG-API app. The candidates declare HMG-API 1.1.0 as the module floor. The runtime predicate also accepts 1.1.0-rc.10, and in-car installation remains unverified. HMG-API 1.1.0 with NEMESIS 1.17.1 is the runtime combination tested upstream. Verify the exact combination for your head unit.

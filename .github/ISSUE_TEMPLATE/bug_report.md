@@ -1,18 +1,22 @@
 ---
-name: Bug report
-about: Report a reproducible issue
+name: 오류 보고 / Bug report
+about: 재현 가능한 오류를 알려주세요 / Report a reproducible issue
 ---
 
 <!-- SPDX-License-Identifier: MIT-0 -->
 
-App and version, head-unit firmware, NEMESIS and HMG-API versions
+## 한국어
 
-Steps to reproduce while parked
+- 앱 및 버전, 헤드 유닛 펌웨어, HMG-API·NEMESIS 버전
+- 주차 상태에서의 재현 절차
+- 기대 동작과 실제 동작
 
-Expected and observed results
+VIN, 계정, 인증정보와 원본 차량 로그는 제외해 주세요. ChatGPT와 OpenAI Codex를 활용하는 개인 프로젝트로, 답변과 오류 수정이 제한적입니다. [지원 안내](../../SUPPORT.md)
 
-Remove VINs, account details, credentials and raw vehicle logs before submitting.
+## English
 
-This project uses ChatGPT and OpenAI Codex and has limited volunteer maintenance. Replies and fixes may be delayed or unavailable. Contributions and independent fixes are welcome. See [Support](../../SUPPORT.md).
+- App, version, head-unit firmware, and HMG-API and NEMESIS versions
+- Steps to reproduce while parked
+- Expected and observed behavior
 
-ChatGPT와 OpenAI Codex의 도움을 받아 개발하며 유지보수 여력이 제한적입니다. 답변이나 수정이 늦어지거나 어려울 수 있습니다. 기여와 독립적인 개선을 환영합니다.
+Remove VINs, account details, credentials, and raw vehicle logs. This personal project uses ChatGPT and OpenAI Codex. Responses and fixes depend on maintainer availability. [Support](../../SUPPORT.md)

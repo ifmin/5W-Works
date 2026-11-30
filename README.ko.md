@@ -2,7 +2,9 @@
 
 # 5W Works
 
-[English README](README.md)
+[한국어](README.md#한국어) · [English](README.md#english)
+
+**자유롭게 사용하고 개선하세요.**
 
 **Free to use. Free to improve.**
 
