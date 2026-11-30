@@ -43,7 +43,15 @@ Independently authored material with an explicit MIT-0 notice allows commercial 
 <!-- seat-climate-auto-start-release -->
 ## 엉뜨통풍 자동시작 | Seat Climate Auto Start
 
-- [v1.0.1 다운로드 / Download](https://github.com/ifmin/5W-Works/releases/tag/SeatClimateAutoStart-v1.0.1)
-- [소스 및 설치 안내 / Source and instructions](SeatClimateAutoStart/README.md)
+초기형 아이오닉 5용 정상 시동 기반 자동 열선·통풍 및 핸들 열선 MOD입니다.
+
+[![실차 구동 화면](SeatClimateAutoStart/docs/actual-vehicle.jpg)](SeatClimateAutoStart/README.md)
+
+*실제 차량 촬영 사진 (명칭 변경 전 화면).*
+
+- [v1.0.1 설치 파일 / Download](https://github.com/ifmin/5W-Works/releases/tag/SeatClimateAutoStart-v1.0.1)
+- [주요 기능 · 설치 · 사용 방법 / User guide](SeatClimateAutoStart/README.md)
 - [출처 및 이용 허락 / Attribution](SeatClimateAutoStart/ATTRIBUTION.md)
+
+Automatic seat climate and steering wheel heating at normal ignition. See the bilingual user guide above.
 <!-- /seat-climate-auto-start-release -->
