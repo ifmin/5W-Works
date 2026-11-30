@@ -1,0 +1,9 @@
+<resources>
+  <style name="ComfortDark" parent="android:style/Theme.Holo.NoActionBar">
+    <item name="android:windowBackground">@drawable/comfort_window_background</item>
+    <item name="android:colorBackground">@color/comfort_background</item>
+    <item name="android:textColorPrimary">@color/comfort_text_primary</item>
+    <item name="android:textColorSecondary">@color/comfort_text_secondary</item>
+    <item name="android:windowActionModeOverlay">true</item>
+  </style>
+</resources>

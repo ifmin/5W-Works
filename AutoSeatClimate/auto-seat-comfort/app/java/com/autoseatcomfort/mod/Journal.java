@@ -1,0 +1,17 @@
+package com.autoseatcomfort.mod;
+import java.io.*;
+import java.text.SimpleDateFormat;
+import java.util.*;
+import org.json.JSONObject;
+import hmgapi.client.HmgApi;
+final class Journal {
+ final File dir, current, old, marker; String ack="-",message="ready";
+ volatile boolean enabled=false;
+ final long LIMIT=5*1024*1024;
+ Journal(){String path=System.getenv("HMGAPI_DATA");if(path==null)throw new IllegalStateException("HMGAPI_DATA missing");dir=new File(path);current=new File(dir,"diagnostic.log");old=new File(dir,"diagnostic.old");marker=new File(dir,"diagnostic.ack");try{BufferedReader r=new BufferedReader(new FileReader(marker));try{String x=r.readLine();if(x!=null)ack=x;}finally{r.close();}}catch(IOException ignored){}}
+ long size(){return current.length()+old.length();}
+ String stamp(String pattern){SimpleDateFormat f=new SimpleDateFormat(pattern,Locale.US);f.setTimeZone(TimeZone.getTimeZone("Asia/Seoul"));return f.format(new Date());}
+ synchronized void record(String s){if(!enabled)return;try{byte[] b=(stamp("yyyy-MM-dd HH:mm:ss.SSS")+" "+s.replace('\n',' ').replace('\r',' ')+"\n").getBytes("UTF-8");if(current.length()+b.length>LIMIT){if(old.exists()&&!old.delete())throw new IOException("rotation delete");if(!current.renameTo(old))throw new IOException("rotation rename");}FileOutputStream f=new FileOutputStream(current,true);try{f.write(b);f.flush();}finally{f.close();}}catch(Exception e){message="write error: "+e.getMessage();}}
+ void copy(File src,OutputStream out)throws IOException{if(!src.exists())return;FileInputStream in=new FileInputStream(src);try{byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1)out.write(b,0,n);}finally{in.close();}}
+ synchronized void request(HmgApi a,JSONObject j){String token=j.optString("logToken","");if(token.length()==0||token.equals(ack))return;String op=j.optString("logAction","");try{if("diag_start".equals(op)||"diag_stop".equals(op)){message="legacy diagnostic request ignored";}else if("delete".equals(op)){if(old.exists()&&!old.delete())throw new IOException("delete old");if(current.exists()&&!current.delete())throw new IOException("delete current");message="deleted";}else if("export".equals(op)){java.util.List<String> paths=a.usbFolders();if(paths.isEmpty())throw new IOException("USB folder not found");java.util.Set<String> folders=new java.util.HashSet<>();for(String p:paths)if(p!=null&&p.matches("/storage/usb[0-2]/log"))folders.add(p);if(folders.size()!=1)throw new IOException("USB log folder missing or ambiguous");File folder=new File(folders.iterator().next());if(!folder.isDirectory()||!folder.canWrite())throw new IOException("USB log folder not writable");File dst=new File(folder,"log_AutoSeatComfort_"+stamp("yyyyMMdd_HHmmss")+".log");if(dst.exists())dst=new File(folder,"log_AutoSeatComfort_"+stamp("yyyyMMdd_HHmmss_SSS")+".log");if(dst.exists())throw new IOException("destination exists");File tmp=new File(dst.getPath()+".part");try{FileOutputStream out=new FileOutputStream(tmp);try{copy(old,out);copy(current,out);out.getFD().sync();}finally{out.close();}if(!tmp.renameTo(dst))throw new IOException("rename failed");}finally{if(tmp.exists())tmp.delete();}message="exported "+dst.getName();}else throw new IOException("unknown action");}catch(Exception e){message="failed: "+e.getMessage();}ack=token;try{FileOutputStream f=new FileOutputStream(marker);try{f.write(ack.getBytes("UTF-8"));f.getFD().sync();}finally{f.close();}}catch(IOException e){message+="; ack persistence failed";}}
+}

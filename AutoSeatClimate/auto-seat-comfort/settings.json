@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "settings": [
+    {
+      "key": "enabled",
+      "type": "toggle",
+      "default": true,
+      "title": "자동엉따"
+    },
+    {
+      "key": "p0d",
+      "type": "number",
+      "default": 1,
+      "title": "Profile 0 d"
+    },
+    {
+      "key": "p0p",
+      "type": "number",
+      "default": 3,
+      "title": "Profile 0 p"
+    },
+    {
+      "key": "p0wheel",
+      "type": "toggle",
+      "default": true,
+      "title": "Profile 0 wheel"
+    },
+    {
+      "key": "p0occupancy",
+      "type": "toggle",
+      "default": true,
+      "title": "Profile 0 occupancy"
+    },
+    {
+      "key": "p1d",
+      "type": "number",
+      "default": 1,
+      "title": "Profile 1 d"
+    },
+    {
+      "key": "p1p",
+      "type": "number",
+      "default": 3,
+      "title": "Profile 1 p"
+    },
+    {
+      "key": "p1wheel",
+      "type": "toggle",
+      "default": true,
+      "title": "Profile 1 wheel"
+    },
+    {
+      "key": "p1occupancy",
+      "type": "toggle",
+      "default": true,
+      "title": "Profile 1 occupancy"
+    },
+    {
+      "key": "revision",
+      "type": "number",
+      "default": 0,
+      "title": "Save revision"
+    },
+    {
+      "key": "p0minutes",
+      "type": "number",
+      "default": 1,
+      "title": "Occupancy minutes"
+    },
+    {
+      "key": "p1minutes",
+      "type": "number",
+      "default": 1,
+      "title": "Occupancy minutes"
+    },
+    {
+      "key": "profileCount",
+      "type": "number",
+      "default": 3,
+      "title": "profileCount"
+    },
+    {
+      "key": "start0",
+      "type": "number",
+      "default": 0,
+      "title": "start0"
+    },
+    {
+      "key": "end0",
+      "type": "number",
+      "default": 8220,
+      "title": "end0"
+    },
+    {
+      "key": "on0",
+      "type": "toggle",
+      "default": true,
+      "title": "on0"
+    },
+    {
+      "key": "start1",
+      "type": "number",
+      "default": 8220,
+      "title": "start1"
+    },
+    {
+      "key": "end1",
+      "type": "number",
+      "default": 10020,
+      "title": "end1"
+    },
+    {
+      "key": "on1",
+      "type": "toggle",
+      "default": true,
+      "title": "on1"
+    },
+    {
+      "key": "start2",
+      "type": "number",
+      "default": 420,
+      "title": "start2"
+    },
+    {
+      "key": "end2",
+      "type": "number",
+      "default": 540,
+      "title": "end2"
+    },
+    {
+      "key": "on2",
+      "type": "toggle",
+      "default": false,
+      "title": "on2"
+    },
+    {
+      "key": "p4d",
+      "type": "number",
+      "default": 0,
+      "title": "p4d"
+    },
+    {
+      "key": "p4p",
+      "type": "number",
+      "default": 0,
+      "title": "p4p"
+    },
+    {
+      "key": "p4wheel",
+      "type": "toggle",
+      "default": false,
+      "title": "p4wheel"
+    },
+    {
+      "key": "p4occupancy",
+      "type": "toggle",
+      "default": true,
+      "title": "p4occupancy"
+    },
+    {
+      "key": "p4minutes",
+      "type": "number",
+      "default": 1,
+      "title": "p4minutes"
+    },
+    {
+      "key": "diagnostics",
+      "type": "toggle",
+      "default": false,
+      "title": "진단 기능"
+    }
+  ]
+}

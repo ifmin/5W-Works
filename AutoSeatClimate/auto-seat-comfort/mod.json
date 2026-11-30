@@ -1,0 +1,59 @@
+{
+  "id": "auto-seat-comfort",
+  "name": "자동엉따(통풍)",
+  "version": "1.0.0",
+  "hmgapi": ">=1.1.0",
+  "authors": [
+    "Local build",
+    "lemoyneiv (telemetry probe)"
+  ],
+  "description": "Normal ignition seat heating, ventilation, steering wheel heat and passenger occupancy auto-off",
+  "live": true,
+  "apps": [
+    {
+      "apk": "app/Comfort.apk",
+      "package": "com.autoseatcomfort.mod"
+    }
+  ],
+  "services": [
+    {
+      "name": "comfort",
+      "jar": "app/Comfort.apk",
+      "class": "com.autoseatcomfort.mod.Daemon",
+      "user": "system",
+      "start": "android",
+      "restart": true
+    }
+  ],
+  "usb": [
+    "log"
+  ],
+  "vehicle": {
+    "read": [
+      "hv.ready",
+      "gear.park",
+      "seat_heat.driver",
+      "seat_heat.passenger",
+      "seat_vent.driver",
+      "seat_vent.passenger",
+      "wheel_heat"
+    ],
+    "commands": [
+      "seat_heat",
+      "seat_vent",
+      "wheel_heat"
+    ]
+  },
+  "not_while_driving": [
+    "com.autoseatcomfort.mod"
+  ],
+  "provides": {
+    "launcher": [
+      {
+        "package": "com.autoseatcomfort.mod",
+        "class": ".MainActivity"
+      }
+    ]
+  },
+  "license": "AGPL-3.0"
+}
